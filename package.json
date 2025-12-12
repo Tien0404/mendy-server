@@ -14,7 +14,11 @@
     "migrate:up": "node scripts/migrate.js up",
     "migrate:down": "node scripts/migrate.js down",
     "migrate:status": "node scripts/migrate.js status",
-    "migrate:create": "node scripts/migrate.js create"
+    "migrate:create": "node scripts/migrate.js create",
+    "docker:build": "docker build -t healing-api .",
+    "docker:run": "docker run -p 8080:8080 --env-file .env healing-api",
+    "gcp:build": "gcloud builds submit --tag gcr.io/$(gcloud config get-value project)/healing-api",
+    "gcp:deploy": "gcloud run deploy healing-api --image gcr.io/$(gcloud config get-value project)/healing-api --platform managed --region asia-southeast1"
   },
   "keywords": [],
   "author": "",
